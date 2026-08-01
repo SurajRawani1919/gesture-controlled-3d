@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Visuals — Hand Tracking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <video id="webcam" playsinline autoplay muted></video>
+      <canvas id="hands"></canvas>
+      <canvas id="scene"></canvas>
+
+      <div id="startOverlay" class="start-overlay" role="button" tabindex="0">
+        <p class="click-hint">CLICK THE ORANGE BUTTON</p>
+        <button id="startBtn" type="button">Enable Camera</button>
+        <p id="startHelp">
+          Must be opened in <strong>Chrome</strong> or <strong>Edge</strong>
+          (not inside Cursor). Then click the orange button and press Allow.
+        </p>
+        <p class="start-url" id="openUrl"></p>
+      </div>
+
+      <header class="hud-top">
+        <p class="brand">wxll.hx · remake</p>
+        <p class="mode-label" id="modeLabel">💮 flower</p>
+      </header>
+
+      <aside class="hud-side" id="hint">
+        <p>Gesture controls</p>
+        <p class="muted">LEFT thumb + index → show image</p>
+        <p class="muted">RIGHT finger / swipe → change image</p>
+      </aside>
+
+      <footer class="hud-bottom">
+        <div class="modes" id="modeDots"></div>
+        <p class="status" id="status">click the orange Enable Camera button</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
